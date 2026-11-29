@@ -51,5 +51,8 @@
     "@vscode/vsce": "4.1.1",
     "ovsx": "1.4.0",
     "typescript": "7.0.2"
+  },
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.1": "^11.0.1"
   }
 }
