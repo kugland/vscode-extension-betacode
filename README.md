@@ -87,8 +87,10 @@ git push --follow-tags
 ```
 
 Pushing a `v*` tag runs the release workflow: it lints, tests, packages the
-`.vsix`, publishes it to Open VSX, and attaches it to a GitHub release. The
-workflow needs an Open VSX access token in the `OVSX_PAT` repository secret.
+`.vsix`, publishes it to Open VSX, and attaches it to a GitHub release.
+Publishing uses Open VSX trusted publishing (GitHub OIDC), so no access token
+secret is needed; this repository's release workflow must be registered as a
+trusted publisher for the `kugland` namespace.
 
 Credits & License
 -----------------

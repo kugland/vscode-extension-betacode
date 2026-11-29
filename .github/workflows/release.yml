@@ -6,7 +6,8 @@ on:
       - "v*"
 
 permissions:
-  contents: write
+  contents: write # create the GitHub release
+  id-token: write # OIDC token for Open VSX trusted publishing
 
 jobs:
   release:
@@ -38,9 +39,7 @@ jobs:
         run: npx vsce package --out "betacode-${GITHUB_REF_NAME#v}.vsix"
 
       - name: Publish to Open VSX
-        run: npx ovsx publish "betacode-${GITHUB_REF_NAME#v}.vsix"
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: npx ovsx publish --trusted-publishing "betacode-${GITHUB_REF_NAME#v}.vsix"
 
       - name: Create GitHub release
         run: gh release create "$GITHUB_REF_NAME" "betacode-${GITHUB_REF_NAME#v}.vsix" --title "$GITHUB_REF_NAME" --generate-notes
