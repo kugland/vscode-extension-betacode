@@ -10,3 +10,6 @@ biome.json
 renovate.json
 tsconfig.json
 betacode-table.png
+*.nix
+nix/**
+flake.lock

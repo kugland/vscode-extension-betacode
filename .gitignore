@@ -6,3 +6,4 @@ Thumbs.db
 /.vs/
 /.vscode-test/
 *.vsix
+/result*
