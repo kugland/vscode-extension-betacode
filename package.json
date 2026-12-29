@@ -44,7 +44,7 @@
     "test": "node ./out/test/runTest.js"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@types/node": "24.19.5",
     "@types/vscode": "1.56.0",
     "@vscode/test-electron": "4.0.0",
